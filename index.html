@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Araling Panlipunan 4 Practice Test</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0b5ed7;
+    color:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    width:700px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+h2{text-align:center;}
+
+button{
+    background:#0b5ed7;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+.correct{background:#c8f7c5;padding:10px;border-radius:8px;}
+.wrong{background:#ffc9c9;padding:10px;border-radius:8px;}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+<div class="container" id="app"></div>
+
+<script>
+
+let studentName="";
+let current=0;
+let score=0;
+
+/* ================= QUESTIONS ================= */
+const questions=[
+
+/* TAMA O MALI */
+{q:"Si Dr. Jose P. Rizal ay isinilang sa Calamba.",choices:["Tama","Mali"],answer:0},
+{q:"Tagalog ang pambansang wika ng Pilipinas.",choices:["Tama","Mali"],answer:1,correctText:"Filipino"},
+{q:"Barong Tagalog at Baro’t Saya ang pambansang kasuotan.",choices:["Tama","Mali"],answer:0},
+{q:"Agila ang pambansang ibon.",choices:["Tama","Mali"],answer:0},
+{q:"Gumamela ang pambansang bulaklak.",choices:["Tama","Mali"],answer:1,correctText:"Sampaguita"},
+{q:"Bayang Magiliw ang pambansang awit.",choices:["Tama","Mali"],answer:1,correctText:"Lupang Hinirang"},
+{q:"Tilapia ang pambansang isda.",choices:["Tama","Mali"],answer:1,correctText:"Bangus"},
+{q:"Maynila ang kabisera ng Pilipinas.",choices:["Tama","Mali"],answer:0},
+{q:"Philippine Eagle ang pambansang ibon.",choices:["Tama","Mali"],answer:0},
+{q:"Perlas ang pambansang hiyas.",choices:["Tama","Mali"],answer:0},
+
+/* MULTIPLE CHOICE */
+{q:"Ilang taon dapat manirahan ang dayuhan upang maging Pilipino?",
+choices:["Dalawang taon","Sampung linggo","Sampung taon o higit pa"],answer:2},
+
+{q:"Pagtanggap sa dayuhan bilang mamamayan.",
+choices:["Artipisyalisasyon","Expatriation","Naturalisasyon","Repatriation"],answer:2},
+
+{q:"Batayan ng pagkamamamayang Pilipino.",
+choices:["Saligang Batas ng 1987","Republic Act 9225","Jus sanguinis","Jus soli"],answer:0},
+
+{q:"Kusang pagtatakwil ng pagkamamamayan.",
+choices:["Expatriation","Jus sanguinis","Jus soli","Repatriation"],answer:0},
+
+{q:"Pagbabalik at muling pagsumpa ng katapatan.",
+choices:["Expatriation","Jus sanguinis","Jus soli","Repatriation"],answer:3},
+
+{q:"Pagkamamamayan batay sa lugar ng kapanganakan.",
+choices:["Expatriation","Jus sanguinis","Jus soli","Repatriation"],answer:2},
+
+{q:"Batas para muling maging Pilipino.",
+choices:["Saligang Batas 1987","Republic Act 9225","Jus sanguinis","Jus soli"],answer:1},
+
+{q:"Prinsipyo ng pagkamamamayan sa Pilipinas.",
+choices:["Expatriation","Jus sanguinis","Jus soli","Repatriation"],answer:1},
+
+{q:"Taong may karapatang manirahan sa bansa.",
+choices:["Banyaga","Dayuhan","Mamamayan","Turista"],answer:2},
+
+{q:"Edad upang magpetisyon bilang Pilipino.",
+choices:["18 taon","19 taon","21 taon"],answer:2},
+
+/* KARAPATAN TYPES */
+{q:"Karapatang pumili ng matitirhan.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:1},
+
+{q:"Lumahok sa produktibong gawain.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:3},
+
+{q:"Pumili ng kursong kukunin.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:3},
+
+{q:"Karapatang magmahal.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:0},
+
+{q:"Karapatang maipanganak.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:0},
+
+{q:"Pumili ng relihiyon.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:1},
+
+{q:"Malayáng pamamahayag.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:2},
+
+{q:"Pagboto.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:2},
+
+{q:"Pumili ng hanapbuhay.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:3},
+
+{q:"Mamuhay nang ligtas.",
+choices:["Karapatang Likas","Karapatang Sibil","Karapatang Politikal","Karapatang Pangkabuhayan"],answer:1},
+
+/* TUNGKULIN O KARAPATAN */
+{q:"Paggalang sa karapatan ng kapwa.",
+choices:["Tungkulin","Karapatan"],answer:0},
+
+{q:"Mabatid ang paratang laban sa nasasakdal.",
+choices:["Tungkulin","Karapatan"],answer:1},
+
+{q:"Kalayaang maipahayag ang adhikain.",
+choices:["Tungkulin","Karapatan"],answer:1},
+
+{q:"Paggawa para sa pamayanan.",
+choices:["Tungkulin","Karapatan"],answer:0},
+
+{q:"Pagsanib sa relihiyon.",
+choices:["Tungkulin","Karapatan"],answer:1},
+
+{q:"Pagiging tapat sa Republika.",
+choices:["Tungkulin","Karapatan"],answer:0},
+
+{q:"Proteksyon laban sa double jeopardy.",
+choices:["Tungkulin","Karapatan"],answer:1},
+
+{q:"Pagbabayad ng buwis.",
+choices:["Tungkulin","Karapatan"],answer:0},
+
+{q:"Pagpaparehistro sa eleksiyon.",
+choices:["Tungkulin","Karapatan"],answer:0},
+
+{q:"Pagsunod sa Konstitusyon.",
+choices:["Tungkulin","Karapatan"],answer:0},
+
+{q:"Instrumento ng pagbabago.",
+choices:["Agent of change","Civic leader"],answer:0},
+
+{q:"Gawaing kapaki-pakinabang sa kaunlaran.",
+choices:["Bayanihan","Gawaing pangsibiko"],answer:1}
+
+];
+
+/* ================= SCREENS ================= */
+
+const app=document.getElementById("app");
+
+function nameScreen(){
+app.innerHTML=`
+<h2>ARALING PANLIPUNAN 4 PRACTICE TEST</h2>
+<p>Ilagay ang iyong pangalan:</p>
+<input id="name" style="width:100%;padding:8px;">
+<button onclick="start()">Start</button>
+`;
+}
+
+function start(){
+studentName=document.getElementById("name").value;
+if(studentName===""){alert("Ilagay muna ang pangalan.");return;}
+instructionScreen();
+}
+
+function instructionScreen(){
+app.innerHTML=`
+<h2>Instructions</h2>
+<p>• Basahin mabuti ang bawat tanong.<br>
+• Pumili lamang ng isang sagot.<br>
+• Makikita agad kung tama o mali ang sagot.<br>
+• Awtomatikong lilipat sa susunod na tanong.</p>
+<button onclick="showQuestion()">Start Quiz</button>
+`;
+}
+
+function showQuestion(){
+let q=questions[current];
+
+let choicesHTML="";
+q.choices.forEach((c,i)=>{
+choicesHTML+=`
+<label>
+<input type="radio" name="choice" value="${i}">
+ ${c}
+</label><br>`;
+});
+
+app.innerHTML=`
+<h3>Question ${current+1} of ${questions.length}</h3>
+<p>${q.q}</p>
+${choicesHTML}
+<button onclick="checkAnswer()">Submit</button>
+<div id="feedback"></div>
+`;
+}
+
+function checkAnswer(){
+let selected=document.querySelector('input[name="choice"]:checked');
+if(!selected){alert("Pumili ng sagot.");return;}
+
+let answer=parseInt(selected.value);
+let q=questions[current];
+let fb=document.getElementById("feedback");
+
+if(answer===q.answer){
+score++;
+fb.innerHTML=`<div class="correct">✅ Correct!</div>`;
+}else{
+fb.innerHTML=`<div class="wrong">❌ Wrong! Correct answer: ${q.choices[q.answer]} ${q.correctText? "("+q.correctText+")":""}</div>`;
+}
+
+setTimeout(()=>{
+current++;
+if(current<questions.length){
+showQuestion();
+}else{
+resultScreen();
+}
+},1500);
+}
+
+function resultScreen(){
+app.innerHTML=`
+<h2>Congratulations ${studentName}!</h2>
+<h3>You got ${score} / ${questions.length}</h3>
+<button onclick="restart()">Try Again</button>
+`;
+}
+
+function restart(){
+current=0;
+score=0;
+nameScreen();
+}
+
+nameScreen();
+
+</script>
+</body>
+</html>
